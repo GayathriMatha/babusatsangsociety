@@ -115,12 +115,54 @@
       const button = form.querySelector('button');
       const error = document.getElementById('form-error');
 
-      form.addEventListener('submit', (event) => {
+      function duplicateApiBase() {
+        const host = location.hostname;
+        if (host === 'localhost' || host === '127.0.0.1') {
+          return 'http://localhost:8788';
+        }
+        return window.BSS_DUPLICATE_API || '';
+      }
+
+      form.addEventListener('submit', async (event) => {
         event.preventDefault();
         error.hidden = true;
         button.disabled = true;
-        button.textContent = 'Sending…';
+        button.textContent = 'Checking…';
+
         const payload = Object.fromEntries(new FormData(form).entries());
+        const api = duplicateApiBase();
+        if (!api) {
+          button.disabled = false;
+          button.textContent = 'Register';
+          error.hidden = false;
+          error.textContent = 'Duplicate check is not available right now. Please try again.';
+          return;
+        }
+
+        try {
+          const response = await fetch(`${api}/check`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ email: payload.email, reserve: true }),
+          });
+          const result = await response.json();
+          if (!response.ok || !result.ok) throw new Error('check failed');
+          if (result.duplicate) {
+            button.disabled = false;
+            button.textContent = 'Register';
+            error.hidden = false;
+            error.textContent = 'This email is already registered.';
+            return;
+          }
+        } catch {
+          button.disabled = false;
+          button.textContent = 'Register';
+          error.hidden = false;
+          error.textContent = 'Could not check this email. Please try again.';
+          return;
+        }
+
+        button.textContent = 'Sending…';
         sessionStorage.setItem('bss-signup', JSON.stringify(payload));
         location.replace('./thanks.html');
       });
