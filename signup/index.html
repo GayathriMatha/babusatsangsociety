@@ -3,88 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sign up · Babu Satsang Society</title>
-    <style>
-      body {
-        margin: 0;
-        font-family: Georgia, serif;
-        background: #163124;
-        color: #1a1208;
-      }
-      main {
-        max-width: 32rem;
-        margin: 0 auto;
-        padding: 1.5rem 1rem 2rem;
-      }
-      h1,
-      a {
-        color: #e8d5a3;
-      }
-      form {
-        display: grid;
-        gap: 0.75rem;
-        padding: 1rem;
-        background: #f3e6c8;
-        border-radius: 8px;
-      }
-      label {
-        display: grid;
-        gap: 0.25rem;
-        font-weight: 600;
-      }
-      input,
-      textarea,
-      button {
-        font: inherit;
-        padding: 0.6rem 0.7rem;
-        border-radius: 6px;
-        border: 0;
-      }
-      button {
-        background: #1f3d2a;
-        color: #e8d5a3;
-        cursor: pointer;
-      }
-    </style>
+    <title>Register · International Babu Satsang Society</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main>
-      <h1>Sign up</h1>
-      <form action="https://formsubmit.co/babusatsangsociety@zohomail.com" method="POST">
-        <input type="hidden" name="_subject" value="Signup" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input
-          type="hidden"
-          name="_next"
-          value="https://gayathrimatha.github.io/babusatsangsociety/signup/thanks.html"
-        />
-        <label>
-          First name
-          <input name="First name" type="text" autocomplete="given-name" required />
-        </label>
-        <label>
-          Last name
-          <input name="Last name" type="text" autocomplete="family-name" required />
-        </label>
-        <label>
-          Gotram
-          <input name="Gotram" type="text" required />
-        </label>
-        <label>
-          Address
-          <textarea name="Address" rows="3" autocomplete="street-address" required></textarea>
-        </label>
-        <label>
-          Phone number
-          <input name="Phone" type="tel" autocomplete="tel" required />
-        </label>
-        <label>
-          Email
-          <input name="email" type="email" autocomplete="email" required />
-        </label>
-        <button type="submit">Register</button>
-      </form>
+    <header class="site-header">
+      <div class="brand">
+        <img src="./images/logo.webp" alt="International Babu Satsang Society" />
+        <strong>International Babu Satsang Society</strong>
+      </div>
+      <a class="header-link" href="https://www.babusatsangsociety.org/">Visit website</a>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <div class="visual">
+          <img
+            class="visual-photo"
+            src="./images/babuji-shrine.webp"
+            alt="Shrine of Sri Babuji at the ashram"
+          />
+          <div class="visual-shade"></div>
+          <div class="visual-copy">
+            <p class="eyebrow">Join the satsang</p>
+            <h2>Register with the society</h2>
+            <p>
+              Share your details so we can welcome you to gatherings, seva, and the
+              teachings of Sri Babuji and Sri Mataji.
+            </p>
+            <div class="portraits">
+              <div class="portrait">
+                <img src="./images/babuji.jpg" alt="Sri Babuji" />
+                <span>Sri Babuji</span>
+              </div>
+              <div class="portrait">
+                <img src="./images/mataji.jpg" alt="Sri Mataji" />
+                <span>Sri Mataji</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h1>Register</h1>
+          <p class="lead">
+            Please enter your name, gotram, address, phone number, and email.
+          </p>
+          <form action="https://formsubmit.co/babusatsangsociety@zohomail.com" method="POST">
+            <input type="hidden" name="_subject" value="Signup" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input
+              type="hidden"
+              name="_next"
+              value="https://gayathrimatha.github.io/babusatsangsociety/signup/thanks.html"
+            />
+            <div class="row">
+              <label>
+                First name
+                <input name="First name" type="text" autocomplete="given-name" required />
+              </label>
+              <label>
+                Last name
+                <input name="Last name" type="text" autocomplete="family-name" required />
+              </label>
+            </div>
+            <label>
+              Gotram
+              <input name="Gotram" type="text" required />
+            </label>
+            <label>
+              Address
+              <textarea name="Address" rows="3" autocomplete="street-address" required></textarea>
+            </label>
+            <div class="row">
+              <label>
+                Phone number
+                <input name="Phone" type="tel" autocomplete="tel" required />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" autocomplete="email" required />
+              </label>
+            </div>
+            <button type="submit">Register</button>
+          </form>
+        </div>
+      </section>
+
+      <aside class="quote-band">
+        <img src="./images/babuji-legacy.webp" alt="Sri Babuji" />
+        <blockquote>
+          “Why fear? I am here!!”
+          <cite>— Sri Babuji</cite>
+        </blockquote>
+      </aside>
     </main>
+
+    <footer class="site-footer">
+      Babu Satsang Society · comm@babusatsangsociety.org
+    </footer>
   </body>
 </html>

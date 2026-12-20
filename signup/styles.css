@@ -1,0 +1,369 @@
+:root {
+  --terracotta: #ab3d3e;
+  --terracotta-deep: #962c2d;
+  --brown: #553307;
+  --peach: #f6bd5a;
+  --peach-soft: #ffc375;
+  --cream: #ede0c8;
+  --ivory: #fbf6ee;
+  --ink: #2c1a0c;
+  --muted: #6d5130;
+  --card: #fffaf3;
+  --line: rgba(85, 51, 7, 0.16);
+  --shadow: 0 24px 60px rgba(44, 26, 12, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(246, 189, 90, 0.28), transparent 32%),
+    linear-gradient(180deg, #fffdf8 0%, var(--ivory) 48%, #f3e6cf 100%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: rgba(171, 61, 62, 0.94);
+  color: #fff8ee;
+  box-shadow: 0 8px 24px rgba(85, 51, 7, 0.16);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: default;
+}
+
+.brand img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #111;
+  box-shadow: 0 0 0 2px rgba(255, 236, 196, 0.45);
+}
+
+.brand strong {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.brand span {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.86;
+}
+
+.header-link {
+  color: #fff8ee;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.page {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 1.5rem auto 2.5rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.visual {
+  position: relative;
+  min-height: 42rem;
+  background: #1b120c;
+}
+
+.visual-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.visual-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(27, 18, 12, 0.08) 20%, rgba(27, 18, 12, 0.78) 100%),
+    linear-gradient(90deg, rgba(27, 18, 12, 0.18), transparent 40%);
+}
+
+.visual-copy {
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  color: #fff8ee;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--peach);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.visual-copy h2,
+.panel h1,
+.thanks-card h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.visual-copy h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.visual-copy p {
+  margin: 0.7rem 0 0;
+  max-width: 28rem;
+  color: rgba(255, 248, 238, 0.9);
+  line-height: 1.5;
+}
+
+.portraits {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.portrait {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.portrait img {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(246, 189, 90, 0.85);
+}
+
+.portrait span {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.panel {
+  padding: 2rem 1.7rem 1.8rem;
+}
+
+.panel h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  color: var(--brown);
+}
+
+.lead {
+  margin: 0.55rem 0 1.3rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brown);
+}
+
+input,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  padding: 0.78rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(171, 61, 62, 0.16);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+button {
+  margin-top: 0.3rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  background: linear-gradient(180deg, var(--terracotta) 0%, var(--terracotta-deep) 100%);
+  color: #fff8ee;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.quote-band {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.2rem;
+  align-items: center;
+  margin-top: 1.4rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--peach);
+  color: var(--brown);
+}
+
+.quote-band img {
+  width: 11rem;
+  height: 8.2rem;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.quote-band blockquote {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 600;
+}
+
+.quote-band cite {
+  display: block;
+  margin-top: 0.35rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.site-footer {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.thanks-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.thanks-card {
+  padding: 2.2rem 1.8rem;
+}
+
+.thanks-card p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.thanks-card a {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: var(--terracotta-deep);
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .site-header {
+    padding: 0.6rem 0.9rem;
+  }
+
+  .brand span span {
+    display: none;
+  }
+
+  .header-link {
+    white-space: nowrap;
+  }
+
+  .hero,
+  .thanks-wrap,
+  .quote-band,
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    min-height: 22rem;
+  }
+
+  .quote-band img {
+    width: 100%;
+    height: 12rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-link {
+    display: none;
+  }
+
+  .brand strong {
+    font-size: 1rem;
+  }
+}
