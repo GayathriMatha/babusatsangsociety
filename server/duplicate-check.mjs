@@ -33,7 +33,11 @@ const ACCOUNT_ID = process.env.ZOHO_ACCOUNT_ID || '';
 const ACCOUNTS_URL = process.env.ZOHO_ACCOUNTS_URL || 'https://accounts.zoho.com';
 const MAIL_URL = process.env.ZOHO_MAIL_URL || 'https://mail.zoho.com';
 
-const ALLOWED_ORIGINS = new Set(['https://gayathrimatha.github.io']);
+const ALLOWED_ORIGINS = new Set([
+  'https://gayathrimatha.github.io',
+  'https://register.babusatsangsociety.org',
+  'http://register.babusatsangsociety.org',
+]);
 
 function isAllowedOrigin(origin) {
   if (!origin) return false;
@@ -78,7 +82,7 @@ function saveReserved(set) {
 }
 
 function corsHeaders(origin) {
-  const allow = isAllowedOrigin(origin) ? origin : 'https://gayathrimatha.github.io';
+  const allow = isAllowedOrigin(origin) ? origin : 'https://register.babusatsangsociety.org';
   return {
     'Access-Control-Allow-Origin': allow,
     'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
