@@ -51,5 +51,22 @@
     <footer class="site-footer">
       Babu Satsang Society · comm@babusatsangsociety.org
     </footer>
+    <script>
+      const raw = sessionStorage.getItem('bss-signup');
+      if (raw) {
+        sessionStorage.removeItem('bss-signup');
+        const payload = JSON.parse(raw);
+        const body = new FormData();
+        for (const [key, value] of Object.entries(payload)) {
+          body.append(key, value);
+        }
+        fetch('https://formsubmit.co/ajax/babusatsangsociety@zohomail.com', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    </script>
   </body>
 </html>
