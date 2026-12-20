@@ -55,7 +55,7 @@
           <p class="lead">
             Please enter your name, gotram, address, phone number, and email.
           </p>
-          <form action="https://formsubmit.co/babusatsangsociety@zohomail.com" method="POST">
+          <form id="register-form" action="https://formsubmit.co/babusatsangsociety@zohomail.com" method="POST">
             <input type="hidden" name="_subject" value="Signup" />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_captcha" value="false" />
@@ -93,6 +93,7 @@
               </label>
             </div>
             <button type="submit">Register</button>
+            <p class="form-error" id="form-error" hidden>Could not send registration. Please try again.</p>
           </form>
         </div>
       </section>
@@ -109,5 +110,35 @@
     <footer class="site-footer">
       Babu Satsang Society · comm@babusatsangsociety.org
     </footer>
+    <script>
+      const form = document.getElementById('register-form');
+      const button = form.querySelector('button');
+      const error = document.getElementById('form-error');
+
+      form.addEventListener('submit', async (event) => {
+        if (!window.fetch) return;
+        event.preventDefault();
+        error.hidden = true;
+        button.disabled = true;
+        button.textContent = 'Sending…';
+
+        try {
+          const response = await fetch(
+            'https://formsubmit.co/ajax/babusatsangsociety@zohomail.com',
+            {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: new FormData(form),
+            }
+          );
+          if (!response.ok) throw new Error('send failed');
+          location.replace('./thanks.html');
+        } catch {
+          button.disabled = false;
+          button.textContent = 'Register';
+          error.hidden = false;
+        }
+      });
+    </script>
   </body>
 </html>
