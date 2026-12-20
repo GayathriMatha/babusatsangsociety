@@ -35,6 +35,7 @@ const MAIL_URL = process.env.ZOHO_MAIL_URL || 'https://mail.zoho.com';
 
 const ALLOWED_ORIGINS = new Set([
   'https://gayathrimatha.github.io',
+  'https://comm-babusatsangsociety.github.io',
   'https://register.babusatsangsociety.org',
   'http://register.babusatsangsociety.org',
 ]);
